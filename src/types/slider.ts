@@ -54,8 +54,3 @@ export interface Slide {
   checklist?: string[]
   resources?: string[]
 }
-
-export interface SlideStore {
-  slides: Slide[]
-  totalSlides: number
-}

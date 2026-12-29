@@ -48,7 +48,7 @@ interface CarouselData {
 
 const slideStore = useSlideStore()
 
-const STORAGE_KEY = 'carousel-current-slide' as string
+const STORAGE_KEY = 'carousel-current-slide'
 
 const currentSlideIndex = ref<number>(loadSavedSlideIndex())
 const carouselRef = ref<CarouselExposed | null>(null)
@@ -126,7 +126,7 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-@use '/src/assets/scss/_vars.scss' as v;
+@use '../../assets/scss/_vars.scss' as v;
 
 .custom-progress {
   position: absolute;

@@ -1,4 +1,4 @@
-﻿import { ref, computed } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import type { Slide } from '../types/slider'
 import authorPhoto from '../assets/img/photo.png'

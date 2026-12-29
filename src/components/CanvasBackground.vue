@@ -145,6 +145,33 @@ function animate() {
   animationFrameId = requestAnimationFrame(animate)
 }
 
+function resize() {
+  const canvas = canvasRef.value
+  if (!canvas) return
+
+  canvas.width = window.innerWidth
+  canvas.height = window.innerHeight
+  initParticles()
+}
+
+function onMouseMove(e: MouseEvent) {
+  mouse.x = e.clientX
+  mouse.y = e.clientY
+}
+
+function onMouseDown() {
+  mouse.down = true
+}
+
+function onMouseUp() {
+  mouse.down = false
+}
+
+function onMouseLeave() {
+  mouse.x = -9999
+  mouse.y = -9999
+}
+
 onMounted(() => {
   const canvas = canvasRef.value
   if (!canvas) return
@@ -152,37 +179,22 @@ onMounted(() => {
   ctx = canvas.getContext('2d')
   if (!ctx) return
 
-  const resize = () => {
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
-    initParticles()
-  }
-
   resize()
   window.addEventListener('resize', resize)
+  window.addEventListener('mouseup', onMouseUp)
 
-  const onMouseMove = (e: MouseEvent) => {
-    mouse.x = e.clientX
-    mouse.y = e.clientY
-  }
-
+  // Canvas listeners are removed together with the element on unmount
   canvas.addEventListener('mousemove', onMouseMove)
-  canvas.addEventListener('mousedown', () => {
-    mouse.down = true
-  })
-  canvas.addEventListener('mouseup', () => {
-    mouse.down = false
-  })
-  window.addEventListener('mouseup', () => {
-    mouse.down = false
-  })
+  canvas.addEventListener('mousedown', onMouseDown)
+  canvas.addEventListener('mouseleave', onMouseLeave)
 
-  initParticles()
   animate()
 })
 
 onUnmounted(() => {
   cancelAnimationFrame(animationFrameId)
+  window.removeEventListener('resize', resize)
+  window.removeEventListener('mouseup', onMouseUp)
 })
 </script>
 

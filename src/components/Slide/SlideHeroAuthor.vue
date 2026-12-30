@@ -40,7 +40,7 @@ const socials: SocialType[] = [
   },
   {
     id: 2,
-    link: 'https://www.linkedin.com/in/maxim-hrichina-6000a91ab',
+    link: 'https://www.linkedin.com/in/maxim-hrichina',
     name: 'Linkedin',
   },
 ]
